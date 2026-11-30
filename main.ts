@@ -4,15 +4,16 @@ import { join } from 'node:path';
 const MAX_CHARS = 80;
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const FORTUNE_LINE =
-  'A pocket full of instant answers still needs a heart willing to go first.';
+  'When the map updates faster than the road, keep the pace of someone you love.';
 
 const charCount = [...FORTUNE_LINE].length;
 const byteCount = Buffer.byteLength(FORTUNE_LINE, 'utf8');
 if (
   charCount < 1 ||
   charCount > MAX_CHARS ||
+  byteCount > MAX_CHARS ||
   FORTUNE_LINE.trim().length === 0 ||
-  /[\r\n]/.test(FORTUNE_LINE) ||
+  /[\r\n\x00-\x1f]/.test(FORTUNE_LINE) ||
   !FORTUNE_LINE.endsWith('.') ||
   /[.?!;]/.test(FORTUNE_LINE.slice(0, -1))
 ) {
